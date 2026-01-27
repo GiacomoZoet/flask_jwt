@@ -20,3 +20,8 @@ def login():
 
         return response
 
+@routes_auth.route('/verify/token')
+def verify_token():
+
+    token = request.headers['Authorization'].split()[1]
+    return validate_token(token, output=True)
